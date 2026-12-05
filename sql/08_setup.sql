@@ -142,6 +142,7 @@ CREATE TABLE IF NOT EXISTS Ausleihe (
     CONSTRAINT check_ausleihbeginn_vor_rueckgabe CHECK (ausleihbeginn < vereinbartes_rueckgabedatum),
     CONSTRAINT check_ausleihe_uebergabeart CHECK (uebergabeart IN ('abholung', 'postversand')),
     CONSTRAINT check_ausleihe_postversand_ohne_ort CHECK ((uebergabeart = 'postversand') = (abholort_id IS NULL)),
+    CONSTRAINT check_rueckgabe_nach_beginn CHECK (tatsaechliches_rueckgabedatum IS NULL OR tatsaechliches_rueckgabedatum >= ausleihbeginn),
 
     PRIMARY KEY (ausleihe_id)
 );
