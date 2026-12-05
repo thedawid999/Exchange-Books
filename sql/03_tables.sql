@@ -93,6 +93,7 @@ CREATE TABLE IF NOT EXISTS Exemplar (
     abholort_id INTEGER NOT NULL,
     beschreibung VARCHAR(255),
     ausleihdauer INTERVAL NOT NULL,
+    postversand_moeglich BOOLEAN NOT NULL DEFAULT FALSE,
 
     CONSTRAINT fk_exemplar_buch FOREIGN KEY (buch_id) REFERENCES Buch (buch_id),
     CONSTRAINT fk_exemplar_besitzer FOREIGN KEY (besitzer_id) REFERENCES Benutzer (benutzer_id),
