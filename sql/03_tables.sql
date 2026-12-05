@@ -120,6 +120,7 @@ CREATE TABLE IF NOT EXISTS Ausleihe (
     ausleihbeginn DATE NOT NULL,
     vereinbartes_rueckgabedatum DATE NOT NULL,
     tatsaechliches_rueckgabedatum DATE,
+    uebergabeart VARCHAR(12) NOT NULL DEFAULT 'abholung',
 
     CONSTRAINT fk_ausleihe_exemplar FOREIGN KEY (exemplar_id) REFERENCES Exemplar (exemplar_id),
     CONSTRAINT fk_ausleihe_entleiher FOREIGN KEY (entleiher_id) REFERENCES Benutzer (benutzer_id),
@@ -136,6 +137,7 @@ CREATE TABLE IF NOT EXISTS Anfrage (
     abholort_id INTEGER,
     erstelldatum TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status VARCHAR(15) DEFAULT 'offen',
+    uebergabeart VARCHAR(12) NOT NULL DEFAULT 'abholung',
 
     CONSTRAINT fk_anfrage_exemplar FOREIGN KEY (exemplar_id) REFERENCES Exemplar (exemplar_id),
     CONSTRAINT fk_anfrage_benutzer FOREIGN KEY (benutzer_id) REFERENCES Benutzer (benutzer_id),
