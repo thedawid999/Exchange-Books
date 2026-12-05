@@ -149,7 +149,7 @@ CREATE TABLE IF NOT EXISTS Anfrage (
     benutzer_id INTEGER NOT NULL,
     abholort_id INTEGER,
     erstelldatum TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    status VARCHAR(15) DEFAULT 'offen',
+    status VARCHAR(15) NOT NULL DEFAULT 'offen',
     uebergabeart VARCHAR(12) NOT NULL DEFAULT 'abholung',
 
     CONSTRAINT fk_anfrage_exemplar FOREIGN KEY (exemplar_id) REFERENCES Exemplar (exemplar_id),
