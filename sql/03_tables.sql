@@ -66,6 +66,11 @@ CREATE TABLE IF NOT EXISTS Abholort (
     latitude FLOAT NOT NULL,
     longitude FLOAT NOT NULL,
 
+    CONSTRAINT check_abholort_koordinaten CHECK (
+        latitude BETWEEN -90 AND 90 AND 
+        longitude BETWEEN -180 AND 180
+    ),
+
     PRIMARY KEY (abholort_id)
 );
 
@@ -81,6 +86,11 @@ CREATE TABLE IF NOT EXISTS Benutzer (
     stadt VARCHAR(255) NOT NULL,
     latitude FLOAT NOT NULL,
     longitude FLOAT NOT NULL,
+
+    CONSTRAINT check_benutzer_koordinaten CHECK (
+        latitude BETWEEN -90 AND 90 AND 
+        longitude BETWEEN -180 AND 180
+    ),
 
     PRIMARY KEY (benutzer_id),
     UNIQUE(email)
