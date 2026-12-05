@@ -126,6 +126,7 @@ CREATE TABLE IF NOT EXISTS Ausleihe (
     CONSTRAINT fk_ausleihe_entleiher FOREIGN KEY (entleiher_id) REFERENCES Benutzer (benutzer_id),
     CONSTRAINT fk_ausleihe_abholort FOREIGN KEY (abholort_id) REFERENCES Abholort (abholort_id),
     CONSTRAINT check_ausleihbeginn_vor_rueckgabe CHECK (ausleihbeginn < vereinbartes_rueckgabedatum),
+    CONSTRAINT check_ausleihe_uebergabeart CHECK (uebergabeart IN ('abholung', 'postversand')),
 
     PRIMARY KEY (ausleihe_id)
 );
@@ -142,6 +143,7 @@ CREATE TABLE IF NOT EXISTS Anfrage (
     CONSTRAINT fk_anfrage_exemplar FOREIGN KEY (exemplar_id) REFERENCES Exemplar (exemplar_id),
     CONSTRAINT fk_anfrage_benutzer FOREIGN KEY (benutzer_id) REFERENCES Benutzer (benutzer_id),
     CONSTRAINT fk_anfrage_abholort FOREIGN KEY (abholort_id) REFERENCES Abholort (abholort_id),
+    CONSTRAINT check_anfrage_uebergabeart CHECK (uebergabeart IN ('abholung', 'postversand')),
 
     PRIMARY KEY (anfrage_id)
 );
