@@ -120,7 +120,7 @@ CREATE TABLE IF NOT EXISTS Ausleihe (
     ausleihe_id INTEGER,
     exemplar_id INTEGER NOT NULL,
     entleiher_id INTEGER NOT NULL,
-    abholort_id INTEGER NOT NULL,
+    abholort_id INTEGER,
     ausleihbeginn DATE NOT NULL,
     vereinbartes_rueckgabedatum DATE NOT NULL,
     tatsaechliches_rueckgabedatum DATE,
