@@ -157,6 +157,7 @@ CREATE TABLE IF NOT EXISTS Anfrage (
     CONSTRAINT fk_anfrage_benutzer FOREIGN KEY (benutzer_id) REFERENCES Benutzer (benutzer_id),
     CONSTRAINT fk_anfrage_abholort FOREIGN KEY (abholort_id) REFERENCES Abholort (abholort_id),
     CONSTRAINT check_anfrage_uebergabeart CHECK (uebergabeart IN ('abholung', 'postversand')),
+    CONSTRAINT check_anfrage_status CHECK (status IN ('offen', 'akzeptiert', 'abgelehnt')),
 
     PRIMARY KEY (anfrage_id)
 );
