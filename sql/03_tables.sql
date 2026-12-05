@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS Buch (
     CONSTRAINT fk_buch_verlag FOREIGN KEY (verlag_id) REFERENCES Verlag (verlag_id),
     CONSTRAINT fk_buch_sprache FOREIGN KEY (sprache_id) REFERENCES Sprache (sprache_id),
 
-    PRIMARY KEY (buch_id)
+    PRIMARY KEY (buch_id),
+    UNIQUE (isbn)
 );
 
 CREATE TABLE IF NOT EXISTS Autor (
