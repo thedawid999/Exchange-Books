@@ -99,17 +99,18 @@ INSERT INTO Buch_Autor (buch_id, autor_id) VALUES
 (9, 8),  -- Harry Potter -> Rowling
 (10, 9); -- Tschick -> Kling (Dummy-Zuordnung)
 
-INSERT INTO Exemplar (exemplar_id, buch_id, besitzer_id, abholort_id, beschreibung, ausleihdauer) VALUES
-(1, 1, 1, 1, 'Guter Zustand, leichte Gebrauchsspuren', '14 days'),
-(2, 2, 1, 2, 'Wie neu, ungelesen', '30 days'),
-(3, 3, 1, 3, 'Taschenbuch, etwas vergilbt', '21 days'),
-(4, 4, 4, 4, 'Hardcover mit Schutzumschlag', '14 days'),
-(5, 5, 5, 5, 'Sehr gut erhalten', '14 days'),
-(6, 6, 6, 6, 'Gebraucht, aber vollständig', '30 days'),
-(7, 7, 6, 7, 'Jubiläumsausgabe', '14 days'),
-(8, 8, 8, 8, 'Schweres Buch, akademischer Zustand', '60 days'),
-(9, 9, 9, 9, 'Gelesen, aber top in Schuss', '14 days'),
-(10, 10, 9, 10, 'Guter Zustand', '21 days');
+INSERT INTO Exemplar (exemplar_id, buch_id, besitzer_id, abholort_id, beschreibung, ausleihdauer, postversand_moeglich) VALUES
+(1, 1, 1, 1, 'Guter Zustand, leichte Gebrauchsspuren', '14 days', FALSE),
+(2, 2, 1, 2, 'Wie neu, ungelesen', '30 days', TRUE),   -- Versand möglich
+(3, 3, 1, 3, 'Taschenbuch, etwas vergilbt', '21 days', FALSE),
+(4, 4, 4, 4, 'Hardcover mit Schutzumschlag', '14 days', FALSE),
+(5, 5, 5, 5, 'Sehr gut erhalten', '14 days', TRUE),   -- Versand möglich
+(6, 6, 6, 6, 'Gebraucht, aber vollständig', '30 days', FALSE),
+(7, 7, 6, 7, 'Jubiläumsausgabe', '14 days', FALSE),
+(8, 8, 8, 8, 'Schweres Buch, akademischer Zustand', '60 days', TRUE),   -- Versand möglich
+(9, 9, 9, 9, 'Gelesen, aber top in Schuss', '14 days', FALSE),
+(10, 10, 9, 10, 'Guter Zustand', '21 days', TRUE);   -- Versand möglich
+
 
 INSERT INTO Wunschliste (benutzer_id, buch_id) VALUES
 (2, 1),
@@ -123,29 +124,29 @@ INSERT INTO Wunschliste (benutzer_id, buch_id) VALUES
 (10, 5),
 (10, 6);
 
-INSERT INTO Ausleihe (ausleihe_id, exemplar_id, entleiher_id, abholort_id, ausleihbeginn, vereinbartes_rueckgabedatum, tatsaechliches_rueckgabedatum) VALUES
-(1, 1, 2, 1, '2026-01-10', '2026-01-24', '2026-01-22'), -- Ben (2) leiht Faust I (Besitzer Anna 1) am Marienplatz (1) -> Abgeschlossen
-(2, 2, 2, 2, '2026-02-01', '2026-03-03', '2026-02-28'), -- Ben (2) leiht Verwandlung (Besitzer Anna 1) am Motorama (2) -> Abgeschlossen
-(3, 3, 3, 3, '2026-03-05', '2026-03-26', NULL),          -- Clara (3) leiht 1984 (Besitzer Anna 1) im Engl. Garten (3) -> Aktiv!
-(4, 4, 3, 4, '2026-03-10', '2026-03-24', NULL),          -- Clara (3) leiht Hobbit (Besitzer David 4) am Hbf München (4) -> Aktiv!
-(5, 5, 6, 7, '2026-01-15', '2026-01-29', '2026-01-28'), -- Felix (6, Berlin) leiht QualityLand (Besitzer Eva 5, Berlin) am Alex (7) -> Abgeschlossen
-(6, 6, 7, 8, '2026-02-10', '2026-03-12', '2026-03-10'), -- Greta (7, Berlin) leiht Unendl. Gesch. (Besitzer Felix 6, Berlin) in Schöneberg (8) -> Abgeschlossen
-(7, 7, 5, 9, '2026-04-01', '2026-04-15', NULL),          -- Eva (5, Berlin) leiht Stolz & Vorurteil (Besitzer Felix 6, Berlin) im Prenzlauer Berg (9) -> Aktiv!
-(8, 8, 1, 8, '2026-01-05', '2026-03-06', '2026-03-05'), -- Anna (1) leiht Das Kapital (Besitzer Jonas 8) in Schöneberg (8) -> Abgeschlossen
-(9, 9, 7, 9, '2026-04-05', '2026-04-19', NULL),          -- Greta (7, Berlin) leiht Harry Potter (Besitzer Mia 9) im Prenzlauer Berg (9) -> Aktiv!
-(10, 10, 8, 10, '2026-02-15', '2026-03-08', '2026-03-07'); -- Jonas (8) leiht Tschick (Besitzer Mia 9) am Zoo Berlin (10) -> Abgeschlossen
+INSERT INTO Ausleihe (ausleihe_id, exemplar_id, entleiher_id, abholort_id, uebergabeart, ausleihbeginn, vereinbartes_rueckgabedatum, tatsaechliches_rueckgabedatum) VALUES
+(1, 1, 2, 1, 'abholung', '2026-01-10', '2026-01-24', '2026-01-22'),  -- Ben leiht Faust I (Besitzer Anna) am Marienplatz -> abgeschlossen
+(2, 2, 2, 2, 'abholung', '2026-02-01', '2026-03-03', '2026-02-28'),  -- Ben leiht Die Verwandlung (Besitzer Anna) am Motorama -> abgeschlossen
+(3, 3, 3, 3, 'abholung', '2026-03-05', '2026-03-26', NULL),          -- Clara leiht 1984 (Besitzer Anna) im Engl. Garten -> aktiv
+(4, 4, 3, 4, 'abholung', '2026-03-10', '2026-03-24', NULL),          -- Clara leiht Der Hobbit (Besitzer David) am Hbf München -> aktiv
+(5, 5, 6, NULL, 'postversand', '2026-01-15', '2026-01-29', '2026-01-28'),  -- Felix (Berlin) bekommt QualityLand (Besitzer Eva) per Post -> abgeschlossen
+(6, 6, 7, 8, 'abholung', '2026-02-10', '2026-03-12', '2026-03-10'),  -- Greta leiht Die unendliche Geschichte (Besitzer Felix) in Schöneberg -> abgeschlossen
+(7, 7, 5, 9, 'abholung', '2026-04-01', '2026-04-15', NULL),          -- Eva leiht Stolz und Vorurteil (Besitzer Felix) im Prenzlauer Berg -> aktiv
+(8, 8, 1, NULL, 'postversand', '2026-01-05', '2026-03-06', '2026-03-05'),  -- Anna (München) bekommt Das Kapital (Besitzer Jonas, Hamburg) per Post -> abgeschlossen
+(9, 9, 7, 9, 'abholung', '2026-04-05', '2026-04-19', NULL),          -- Greta leiht Harry Potter (Besitzerin Mia) im Prenzlauer Berg -> aktiv
+(10, 10, 8, 10, 'abholung', '2026-02-15', '2026-03-08', '2026-03-07');  -- Jonas leiht Tschick (Besitzerin Mia) am Zoo Berlin -> abgeschlossen
 
-INSERT INTO Anfrage (anfrage_id, exemplar_id, benutzer_id, abholort_id, status) VALUES
-(1, 1, 2, 1, 'akzeptiert'), -- Führte zu Ausleihe 1
-(2, 2, 2, 2, 'akzeptiert'), -- Führte zu Ausleihe 2
-(3, 3, 3, 3, 'akzeptiert'),    -- Führte zu aktiver Ausleihe 3
-(4, 3, 2, 3, 'abgelehnt'),     -- Ben wollte Exemplar 3 auch (Wunschliste), war aber schon an Clara vergeben
-(5, 4, 3, 4, 'akzeptiert'),    -- Führte zu aktiver Ausleihe 4
-(6, 5, 6, 7, 'akzeptiert'), -- Führte zu Ausleihe 5
-(7, 9, 7, 9, 'akzeptiert'),    -- Führte zu aktiver Ausleihe 9
-(8, 10, 7, 10, 'offen'),       -- Greta (7) fragt Tschick an (steht auf ihrer Wunschliste!)
-(9, 4, 9, 4, 'offen'),         -- Mia (9) fragt Der Hobbit an (steht auf ihrer Wunschliste!)
-(10, 6, 10, 6, 'offen');       -- Leon (10) fragt Die unendliche Geschichte an (steht auf seiner Wunschliste!)
+INSERT INTO Anfrage (anfrage_id, exemplar_id, benutzer_id, abholort_id, uebergabeart, status) VALUES
+(1, 1, 2, 1, 'abholung', 'akzeptiert'),  -- Führte zu Ausleihe 1
+(2, 2, 2, 2, 'abholung', 'akzeptiert'),  -- Führte zu Ausleihe 2
+(3, 3, 3, 3, 'abholung', 'akzeptiert'),  -- Führte zu aktiver Ausleihe 3
+(4, 3, 2, 3, 'abholung', 'abgelehnt'),   -- Ben wollte Exemplar 3 auch, war aber schon an Clara vergeben
+(5, 4, 3, 4, 'abholung', 'akzeptiert'),  -- Führte zu aktiver Ausleihe 4
+(6, 5, 6, NULL, 'postversand', 'akzeptiert'),  -- Felix (Berlin) bekommt QualityLand per Post -> Ausleihe 5
+(7, 9, 7, 9, 'abholung', 'akzeptiert'),  -- Führte zu aktiver Ausleihe 9
+(8, 10, 7, 10, 'abholung', 'offen'),       -- Greta fragt Tschick an (steht auf ihrer Wunschliste)
+(9, 4, 9, 4, 'abholung', 'offen'),       -- Mia fragt Der Hobbit an (steht auf ihrer Wunschliste)
+(10, 6, 10, 6, 'abholung', 'offen');       -- Leon fragt Die unendliche Geschichte an (steht auf seiner Wunschliste)
 
 INSERT INTO Bewertung (ausleihe_id, bewerter_id, sterne, kommentar) VALUES
 (1, 2, 5, 'Super Buch, danke Anna für die schnelle Übergabe am Marienplatz!'),
