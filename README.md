@@ -144,16 +144,17 @@ Bei Postversand ist `abholort_id` in `Anfrage` und `Ausleihe` NULL.
 
 ## 🧪 Beispielabfragen
 
-### Freie Bücher im Umkreis von 5 km um Benutzer 2 (Ben, München)
+### Freie Bücher im Umkreis von 3 km um Benutzer 2 (Ben, München)
 
 ```sql
-SELECT * FROM exemplare_im_umkreis(2, 5);
+SELECT * FROM exemplare_im_umkreis(2, 3);
 ```
 
-| Exemplar | Buch | Abholort | Entfernung |
-|:---:|:---|:---|---:|
-| 1 | Faust I | Marienplatz Infopoint | 2,82 km |
-| 2 | Die Verwandlung | Münchner Stadtbibliothek Motorama | 3,64 km |
+| Exemplar ID | Titel | Besitzer ID | ... | Entfernung |
+|:---:|:---|:---|:---|---:|
+| 5 | QualityLand | 5 | ... | 1,26 km |
+| 1 | Faust I | 1 | ... | 2,82 km |
+| 6 | Die unendliche Geschichte | 6 | ... | 2,99 km |
 
 ### Wunschbücher mit freiem, versandfähigem Exemplar
 
@@ -169,12 +170,12 @@ JOIN V_Exemplar_Status es ON es.exemplar_id = e.exemplar_id
      AND es.status = 'frei';
 ```
 
-| Wunsch von | Buch | Exemplar |
+| Wunsch von | Buch | Exemplar ID|
 |:---|:---|:---:|
 | Ben | Die Verwandlung | 2 |
+| Leon | QualityLand | 5 |
 | Greta | Tschick | 10 |
 | Jonas | Tschick | 10 |
-| Leon | QualityLand | 5 |
 
 ***
 
